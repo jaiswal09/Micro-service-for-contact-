@@ -1,0 +1,32 @@
+server:
+  port: 8081 # Runs the Contact Microservice on a different port than the Student Service (8080)
+
+spring:
+
+  # 1. DATABASE CONFIGURATION (PostgreSQL) - Same settings as Student Microservice
+  datasource:
+    url: jdbc:postgresql://localhost:5432/student_db  
+    username: postgres                             
+    password: 2831                           
+    driver-class-name: org.postgresql.Driver
+
+
+  # 2. JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      # Automatically creates or updates the necessary 'contact' table
+      ddl-auto: update 
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# 3. ACTUATOR/HEALTH CHECK CONFIGURATION
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health, info
